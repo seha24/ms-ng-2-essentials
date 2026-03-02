@@ -18,7 +18,7 @@ export class AppComponent {
   get selectedUser() {
     return this.users.find((user) => {
       return user.id === this.selectedUserId;
-    })!;
+    });
   }
 
   onSelectUser(id: string) {
