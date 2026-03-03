@@ -3,6 +3,9 @@ import { AppComponent } from '../app.component';
 import { TaskComponent } from './task/task.component';
 import { NewTaskComponent } from './new-task/new-task.component';
 
+import { NewTaskData } from './task/task.model';
+import { Title } from '@angular/platform-browser';
+
 @Component({
   selector: 'app-tasks',
   standalone: true,
@@ -53,6 +56,18 @@ export class TasksComponent {
   }
 
   onCancelAddTask() {
+    this.isAddingTask = false;
+  }
+
+  onAddTask(taskData: NewTaskData) {
+    this.tasks.unshift({
+      id: new Date().getTime().toString(),
+      userId: this.userId,
+      title: taskData.title,
+      summary: taskData.summary,
+      dueDate: taskData.date,
+    });
+
     this.isAddingTask = false;
   }
 }
