@@ -1,10 +1,6 @@
 import { Component, Input } from '@angular/core';
-import { AppComponent } from '../app.component';
 import { TaskComponent } from './task/task.component';
 import { NewTaskComponent } from './new-task/new-task.component';
-
-import { NewTaskData } from './task/task.model';
-import { Title } from '@angular/platform-browser';
 
 import { TasksService } from './tasks.service';
 
